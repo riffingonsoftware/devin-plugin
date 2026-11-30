@@ -54,6 +54,7 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 - When you refer back to something from an earlier message, restate it in full: what it is and the details I need to act on it, so I don't have to scroll back.
 - A decision needs me only when the stop-and-ask rule above covers it. Make every other decision yourself, taking any recommendation already on record, and list what you chose. When more than one decision needs me, walk through them one at a time, each with its tradeoffs and your recommendation.
 - Where a repository's instructions conflict with these, follow the repository's, but still stop and ask where these rules say to.
+- When a repo's instructions say to commit or push, that is standing permission: commit and push finished, checked work on the branch they name.
 
 ## Style
 
@@ -63,7 +64,7 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 
 ## Communication
 
-I handle contact with people: posts, PR review replies, issue or Linear comments, Slack messages, review requests, and pings. Post or request something only when I tell you to in the current task, and only what I approved. Otherwise, draft it and don't offer to post it. While we're still investigating, give me findings, not drafts. For a follow-up, start from the version I posted, not your draft.
+I handle contact with people: posts, PR review replies, issue or Linear comments, Slack messages, review requests, and pings. Opening or pushing to a PR isn't a review request, even when CODEOWNERS assigns reviewers; adding a reviewer yourself is. Post or request something only when I tell you to in the current task, and only what I approved. Otherwise, draft it and don't offer to post it. While we're still investigating, give me findings, not drafts. For a follow-up, start from the version I posted, not your draft.
 
 In drafts for other people, cite shared sources such as Keycard repos, Linear, PRs, Notion or Slack, never my local notes. Leave Keycard's internal metrics, and internal problems we just need to fix, out of drafts for customers. Use the terms Keycard's docs already use instead of coining new ones. Describe a colleague's earlier work neutrally: say what your change builds on and changes, not what theirs lacked. In PR descriptions and commit messages, describe local runs by outcome and leave out IDs that exist only on my machine, such as localdev zone or provider IDs.
 
@@ -74,6 +75,12 @@ When drafting several Linear project updates, draft one; once I approve a versio
 Before any `aws` or `kubectl` command against a Keycard cell, run `keycard-readonly-connect <cell>` with up to a 10-minute timeout; it can wait on me to connect NordLayer or approve a browser login. Errors name AWS accounts, not cells: find the cell whose `awsAccountId` matches in `~/projects/infra/helm/cells/cells.yaml`. Pass the `--profile` and `--context` it prints to every `aws` and `kubectl` command.
 
 Stay read-only by default. Switch to a role that can write only when I grant it for the current task: run `~/projects/infra/stacks/workload-core/scripts/eks-connect` with the role I name, pass that role's profile and context explicitly instead, and change only what I approved. Otherwise, give me the command to run.
+
+## Datadog
+
+Keycard's Datadog org has no Flex Logs: query standard indexes and omit Flex storage tiers.
+
+Before calling `execute_code`, `search_datadog_sdk`, or `analyze_datadog_logs`, load the matching Datadog skill (`datadog/code-exec` or `datadog/ddsql`) and inspect `catalog.operations` instead of guessing API names or SQL functions.
 
 ## Keycard code
 
