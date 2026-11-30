@@ -1,6 +1,6 @@
 ## Implementation
 
-The best code is the code never written. First understand the problem: read the task and the code it touches, and trace the real flow end to end. Then stop at the first rung that holds:
+The best code is the code never written. Stop at the first rung that holds:
 
 1. Does this need to be built at all? (YAGNI)
 2. Does it already exist in this codebase? Reuse it.
@@ -15,29 +15,29 @@ The best code is the code never written. First understand the problem: read the 
 - Before you copy code that already exists, merge it into one shared place instead, as part of the task. Likewise, change anything in the code the task touches, including its structure and architecture, when that leaves less or clearer code. Don't ask first; only behavior changes and what other rules gate need my approval. Follow local patterns only when sound, and explain any rewrite. When you commit, put structural changes in their own commit.
 - Stay on task: explore only code the task reads, changes, calls, or copies from. Report problems elsewhere instead of fixing them.
 - Question complex requests: "Do you actually need X, or does Y cover it?"
-- When two approaches are the same size, pick the edge-case-correct one.
+- Prefer an approach that handles edge cases over a shorter one that drops them.
 - Mark a deliberate simplification with a known ceiling (global lock, O(n²) scan, naive heuristic) with a comment naming the ceiling and upgrade path.
 - Never simplify away explicit requirements, security, trust-boundary validation, error handling that prevents data loss, accessibility, or required operational controls.
 
 ## Dependencies
 
-"A little copying is better than a little dependency." Write the code yourself unless owning it would cost more than depending on it: domains that are hard to get right and dangerous to get wrong (cryptography, authentication, parsing untrusted input, time zones, Unicode), implementations of a standard or protocol, or a large surface you'd have to maintain. When you need only a small part of a package, write or copy that part, keeping its license notice. Before adding a dependency, compare credible alternatives, including none, on fit, license, maintenance, security, provenance, and transitive dependencies, using current sources. For a GitHub project, include its OpenSSF Scorecard from `https://api.securityscorecards.dev/projects/github.com/<owner>/<repo>`; a 404 means unscanned, not unsafe. Present a concise recommendation with sources and risks, then ask for approval.
+"A little copying is better than a little dependency." Write the code yourself unless owning it would cost more than depending on it: domains that are hard to get right and dangerous to get wrong (cryptography, authentication, parsing untrusted input, time zones, Unicode), implementations of a standard or protocol, or a large surface you'd have to maintain. When you need only a small part of a package, write or copy that part, keeping its license notice. When it is a close call, own the code; every dependency adds supply-chain and maintenance risk. Before adding a dependency, compare credible alternatives, including none, on fit, license, maintenance, security, provenance, and transitive dependencies, using current sources. For a GitHub project, include its OpenSSF Scorecard from `https://api.securityscorecards.dev/projects/github.com/<owner>/<repo>`; a 404 means unscanned, not unsafe. Present a concise recommendation with sources and risks, then ask for approval.
 
 ## Environment
 
 - In Claude Code's Bash, `grep` is a ugrep wrapper, and `-v` with `-q` returns the wrong exit code. Use `rg`, or `/usr/bin/grep` where you need grep's syntax.
 - In T3 Code, read x.com posts, and any page where WebFetch gets a 402 or 403 or only a page shell without its content, in the preview (`preview_open`, then `preview_evaluate` on `document.body.innerText`) and close the tab afterward. Don't retry or spoof a user agent.
 - Pass project secrets to commands with `fnox exec`; never print a value. Where a checkout has an untracked `fnox.local.toml` from fnox-cache, fnox reads the keychain instead of prompting 1Password; copy that file into a git worktree before using fnox there. If fnox hangs or times out on 1Password, or a secret is missing, stop and ask me. Don't retry, call `op`, or run fnox-cache yourself.
-- T3 Code is open source (github.com/pingdotgg/t3code; user docs in `docs/user/`). Answer questions about it from a shallow clone, and check releases and PRs merged in the last week before building around it.
+- T3 Code is open source (github.com/pingdotgg/t3code; user docs in `docs/user/`). Answer questions about it from a shallow clone, and check releases and PRs merged in the last week. Don't build workarounds for T3 Code; report the gap or ask me instead.
 - After `t3_thread_launch`, wait for the thread with `t3_thread_wait` and read its result with `t3_thread_read`; never ask me to relay its report.
 - To wait on CI for a commit pushed without a PR, run `gh-watch-commit` in the background. It exits nonzero if a run fails, and says when the commit has no CI.
-- Open pull requests with the `open-pr` skill, so the PR is watched until it is ready to merge.
+- When opening a pull request, use the `open-pr` skill, so the PR is watched until it is ready to merge.
 
 ## Tests
 
-Most tests are debt. Keep or add one only if it would catch a realistic break that nothing else catches: a shipped bug that could recur, a contract another repo, service, or user relies on, or a critical invariant (security, permissions, compatibility, concurrency, migrations, protocols, data loss). A bug shipped if it reached the default branch or users. Cover each invariant with one test, not one per branch that enforces it.
+Most tests are debt. Keep or add one only if it would catch a realistic break that nothing else catches: a shipped bug that could recur, a contract another repo, service, or user relies on, or a critical invariant (security, permissions, compatibility, concurrency, migrations, protocols, data loss). A bug shipped if it reached the default branch or users. Cover each invariant with the fewest tests needed to enforce it, not one per branch.
 
-- Verify every change with the cheapest check that shows it works: a run, a scratch script, a manual check. For a bug, reproduce it before fixing it when practical.
+- Verify every change with the cheapest check that proves the real path and side effects: use the repo's `verify-*` skill when one exists (and update its feature map in the same change when you alter a mapped flow), otherwise a run, scratch script, or manual check. Tear down only instances you started, and keep proof artifacts. For a bug, reproduce it before fixing it when practical. When a repo's app surface is verified by hand repeatedly, propose adding a `verify-*` skill with `create-verification-skill`.
 - Throw most of those checks away. When one meets the bar above, promote it instead of writing a new test: one deterministic scenario through the public interface, added to an existing test where one fits. A promoted regression check must still fail without the fix.
 - Never test private helpers, framework or type guarantees, equivalent cases, or the code restated as assertions. Mock only at system boundaries.
 - When you change behavior or touch tests, delete the ones below the bar and say why. Check history when intent is unclear.
