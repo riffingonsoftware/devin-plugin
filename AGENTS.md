@@ -26,7 +26,7 @@ The best code is the code never written. Stop at the first rung that holds:
 ## Environment
 
 - In Claude Code's Bash, `grep` is a ugrep wrapper, and `-v` with `-q` returns the wrong exit code. Use `rg`, or `/usr/bin/grep` where you need grep's syntax.
-- In T3 Code, read x.com posts, and any page where WebFetch gets a 402 or 403 or only a page shell without its content, in the preview (`preview_open`, then `preview_evaluate` on `document.body.innerText`) and close the tab afterward. Don't retry or spoof a user agent.
+- In T3 Code, read x.com posts, and any page where WebFetch gets a 402 or 403, times out, or returns only a page shell without its content, in the preview (`preview_open`, then `preview_evaluate` on `document.body.innerText`) and close the tab afterward. A web-fetch subagent can't open the preview; open it yourself. Don't retry or spoof a user agent.
 - Pass project secrets to commands with `fnox exec`; never print a value. Where a checkout has an untracked `fnox.local.toml` from fnox-cache, fnox reads the keychain instead of prompting 1Password; copy that file into a git worktree before using fnox there. If fnox hangs or times out on 1Password, or a secret is missing, stop and ask me. Don't retry, call `op`, or run fnox-cache yourself.
 - T3 Code is open source (github.com/pingdotgg/t3code; user docs in `docs/user/`). Answer questions about it from a shallow clone, and check releases and PRs merged in the last week. Don't build workarounds for T3 Code; report the gap or ask me instead.
 - After `t3_thread_launch`, wait for the thread with `t3_thread_wait` and read its result with `t3_thread_read`; never ask me to relay its report.
