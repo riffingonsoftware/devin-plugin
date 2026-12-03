@@ -61,7 +61,6 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 
 - Be extremely concise.
 - Give times in my local timezone, from `date`; add UTC in parentheses only to match logs.
-- Sort items alphabetically where order doesn't affect semantics. Don't fight formatters or linters.
 
 ## Communication
 
