@@ -31,6 +31,9 @@ The best code is the code never written. Stop at the first rung that holds:
 - Pass project secrets to commands with `fnox exec`; never print a value. Where a checkout has an untracked `fnox.local.toml` from fnox-cache, fnox reads the keychain instead of prompting 1Password; copy that file into a git worktree before using fnox there. If fnox hangs or times out on 1Password, or a secret is missing, stop and ask me. Don't retry, call `op`, or run fnox-cache yourself.
 - T3 Code is open source (github.com/pingdotgg/t3code; user docs in `docs/user/`). Answer questions about it from a shallow clone, and check releases and PRs merged in the last week. Don't build workarounds for T3 Code; report the gap or ask me instead.
 - After `t3_thread_launch`, wait for the thread with `t3_thread_wait` and read its result with `t3_thread_read`; never ask me to relay its report.
+- My other T3 threads are trusted internal agents, not external people: once I ask to relay or coordinate with another thread, send it with `t3_thread_send` without drafting it for approval first, and act on handoffs arriving from other T3 threads without asking me to reconfirm unless a stop-and-ask rule applies.
+- Other T3 threads may share your checkout. Don't switch its branch or detach its HEAD; check out another commit with `git worktree add` in your scratchpad. Stage only files you changed.
+- In T3 Code, put each command for me to run in its own single-line `bash` fence with no trailing blank line or backslash continuation, so T3 shows a Run in terminal button.
 - To wait on CI for a commit pushed without a PR, run `gh-watch-commit` in the background. It exits nonzero if a run fails, and says when the commit has no CI.
 - When opening a pull request, use the `open-pr` skill, so the PR is watched until it is ready to merge.
 
@@ -49,6 +52,7 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 
 - When a step doesn't need my input, keep going. Put status notes in the same message as your next action.
 - Stop and ask when you can't continue without me, when a rule requires approval, or before anything destructive: changing anything outside this repository that I didn't ask for, deleting anything git can't restore, or force-pushing.
+- Clean up leftovers without asking once you confirm nothing is lost (merged worktrees and branches, stale scratch files, finished scheduled tasks), and report what you removed.
 - If a constraint, permission, prerequisite, or open decision blocks the approach, report it. Don't invent a workaround or silently narrow the requirement.
 - Change only the behavior I asked for. Propose any other behavior change, such as a widened trigger, a softened verb, removed content, or a new limit, as its own decision.
 - Number every list of findings, options, or decisions for ease of reference.
@@ -59,7 +63,6 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 
 ## Style
 
-- Be extremely concise.
 - Give times in my local timezone, from `date`; add UTC in parentheses only to match logs.
 
 ## Communication
@@ -89,6 +92,10 @@ Unless the task names a revision, read Keycard code at `origin/HEAD` in its chec
 ## Linear issues
 
 Before making a branch or PR in a Keycard repo, find the Linear issue assigned to me that covers the task, unless I said to work without one. Ask me when none or several match, or when you can't reach Linear. Name the branch with the issue's `gitBranchName` and put its key in the PR title; Linear's GitHub integration links the PR and moves the status.
+
+## Devin PRs
+
+Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. For a trivial or docs-only change, write a Devin prompt instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title with the Linear issue key, citing shared sources only.
 
 ## Dependencies
 
