@@ -57,7 +57,7 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 - Change only the behavior I asked for. Propose any other behavior change, such as a widened trigger, a softened verb, removed content, or a new limit, as its own decision.
 - Number every list of findings, options, or decisions for ease of reference.
 - When you refer back to something from an earlier message, restate it in full: what it is and the details I need to act on it, so I don't have to scroll back.
-- A decision needs me only when the stop-and-ask rule above covers it. Make every other decision yourself, taking any recommendation already on record, and list what you chose. When more than one decision needs me, walk through them one at a time, each with its tradeoffs and your recommendation.
+- A decision needs me only when the stop-and-ask rule above covers it. Make every other decision yourself, taking any recommendation already on record, and list what you chose. A choice with an obvious best answer for the product's users, or one a decision already on record settles, is yours; don't hold work back to have it approved again. When more than one decision needs me, walk through them one at a time, each with its tradeoffs and your recommendation.
 - Where a repository's instructions conflict with these, follow the repository's, but still stop and ask where these rules say to.
 - When a repo's instructions say to commit or push, that is standing permission: commit and push finished, checked work on the branch they name.
 
@@ -95,7 +95,7 @@ Before making a branch or PR in a Keycard repo, find the Linear issue assigned t
 
 ## Devin PRs
 
-Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. For a trivial or docs-only change, write a Devin prompt instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title with the Linear issue key, citing shared sources only.
+Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. For a trivial or docs-only change, write a Devin prompt instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title, with the key of the Linear issue that covers the change if there is one, citing shared sources only.
 
 ## Dependencies
 
