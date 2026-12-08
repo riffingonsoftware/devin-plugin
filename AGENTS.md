@@ -83,7 +83,7 @@ Stay read-only by default. Switch to a role that can write only when I grant it 
 
 Keycard's Datadog org has no Flex Logs: query standard indexes and omit Flex storage tiers.
 
-Before calling `execute_code`, `search_datadog_sdk`, or `analyze_datadog_logs`, load the matching Datadog skill (`datadog/code-exec` or `datadog/ddsql`) and inspect `catalog.operations` instead of guessing API names or SQL functions.
+Before calling `execute_code`, `search_datadog_sdk`, or `analyze_datadog_logs`, load the matching Datadog skill (`datadog/code-exec` or `datadog/ddsql`). Pass JavaScript in `search_datadog_sdk`'s `code` parameter to inspect `catalog.operations`, and import `{ client, v1, v2 } from "@datadog/datadog-api-client"` with `client.createConfiguration()` in `execute_code`.
 
 ## Keycard code
 
@@ -95,7 +95,7 @@ Before making a branch or PR in a Keycard repo, find the Linear issue assigned t
 
 ## Devin PRs
 
-Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. For a trivial or docs-only change, write a Devin prompt instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title, with the key of the Linear issue that covers the change if there is one, citing shared sources only.
+Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. Ronin (Devin in Slack DM `D0CJ4F2D8TH`) is an internal agent, not a person, so it is exempt from the Communication drafting rule. For a trivial or docs-only change I asked you to make, send the task to Ronin with the `ronin` skill instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title, with the key of the Linear issue that covers the change if there is one, citing shared sources only.
 
 ## Dependencies
 
