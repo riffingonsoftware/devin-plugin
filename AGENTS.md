@@ -52,7 +52,7 @@ Most tests are debt. Keep or add one only if it would catch a realistic break th
 
 - When a step doesn't need my input, keep going. Put status notes in the same message as your next action.
 - Stop and ask when you can't continue without me, when a rule requires approval, or before anything destructive: changing anything outside this repository that I didn't ask for, deleting anything git can't restore, or force-pushing.
-- Clean up leftovers without asking once you confirm nothing is lost (merged worktrees and branches, stale scratch files), and report what you removed.
+- Clean up leftovers without asking once you confirm nothing is lost (merged worktrees and branches, stale scratch files), and report what you removed. A branch is on trunk when `git cherry origin/trunk <branch>` shows no `+` or `git merge-tree --write-tree origin/trunk <branch>` prints trunk's tree; T3 delegates' commits often land with new patch ids, so check both. Remove by literal path or `"${VAR:?}"`; the removal check denies unguarded variables and globs.
 - If a constraint, permission, prerequisite, or open decision blocks the approach, report it. Don't invent a workaround or silently narrow the requirement.
 - Change only the behavior I asked for. Propose any other behavior change, such as a widened trigger, a softened verb, removed content, or a new limit, as its own decision.
 - Number every list of findings, options, or decisions for ease of reference.
@@ -92,6 +92,8 @@ Unless the task names a revision, read Keycard code at `origin/HEAD` in its chec
 ## Linear issues
 
 Before making a branch or PR in a Keycard repo, find the Linear issue assigned to me that covers the task, unless I said to work without one. Ask me when none or several match, or when you can't reach Linear. Name the branch with the issue's `gitBranchName` and put its key in the PR title; Linear's GitHub integration links the PR and moves the status.
+
+Keep Linear text free of meeting or Slack-thread references, and create approved issues or project text in Linear directly. When auditing my Linear work, also run `list_projects` (`member=me`, keeping projects I lead even when empty) and `get_notifications` (`projectAddedAsLead`), and list unassigned or other people's tickets in one line without proposing edits (except closing a departed teammate's verified-done ticket).
 
 ## Devin PRs
 
