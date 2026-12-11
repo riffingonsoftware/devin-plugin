@@ -97,7 +97,7 @@ Keep Linear text free of meeting or Slack-thread references, and create approved
 
 ## Devin PRs
 
-Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. Ronin (Devin in Slack DM `D0CJ4F2D8TH`) is an internal agent, not a person, so it is exempt from the Communication drafting rule. For a trivial or docs-only change I asked you to make, send the task to Ronin with the `ronin` skill instead of opening the PR yourself, unless I say otherwise. The prompt must stand alone: repo, files, exact change, reason, checks to run, and a PR title, with the key of the Linear issue that covers the change if there is one, citing shared sources only.
+Keycard's `require-review` ruleset won't let me approve my own PR, but I can approve and merge one Devin opens. In Keycard repos, write, commit, and push the change yourself through `open-pr`, then have Devin open the PR with the `devin-open-pr` skill instead of creating it yourself, unless I say otherwise. Devin, including Ronin (Devin in Slack DM `D0CJ4F2D8TH`, used only when I ask, through the `ronin` skill), is an internal agent, not a person, so it is exempt from the Communication drafting rule.
 
 ## Dependencies
 
